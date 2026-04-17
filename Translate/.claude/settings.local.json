@@ -1,0 +1,18 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(pip install:*)",
+      "Bash(python -m pip install -r \"F:/Random project/Translate/requirements.txt\")",
+      "Bash(cmd.exe /c \"where python 2>&1 & where python3 2>&1 & where py 2>&1\")",
+      "Bash(cmd.exe /c \"where python\")",
+      "Bash(cmd.exe /c \"py --version\")",
+      "Read(//c/Users/USER/AppData/Local/Programs/**)",
+      "Bash(ls /c/Python*/)",
+      "Read(//c/Users/USER/AppData/Local/Microsoft/WindowsApps/**)",
+      "Bash(ls /c/Python*)",
+      "Bash(ls /f/Python*)",
+      "Bash(ls /f/*/Python*)",
+      "Bash(/c/Users/USER/AppData/Local/Microsoft/WindowsApps/python.exe --version)"
+    ]
+  }
+}

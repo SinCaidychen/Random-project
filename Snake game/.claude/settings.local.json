@@ -1,0 +1,16 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(where python:*)",
+      "Bash(where python3:*)",
+      "Bash(where node:*)",
+      "Bash(where npx:*)",
+      "Bash(where ruby:*)",
+      "Bash(cmd /c \"where node & where npx & where python\")",
+      "Bash(cmd /c \"node --version\")",
+      "Bash(cmd /c \"npx --version\")",
+      "Bash(cmd /c \"python --version\")",
+      "Bash(powershell -Command \"Get-Command node,python,python3,npx,ruby -ErrorAction SilentlyContinue | Select-Object Name,Source\")"
+    ]
+  }
+}

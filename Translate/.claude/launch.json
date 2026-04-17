@@ -1,0 +1,17 @@
+{
+  "version": "0.0.1",
+  "configurations": [
+    {
+      "name": "Korean-Vietnamese Translator (GUI)",
+      "runtimeExecutable": "python",
+      "runtimeArgs": ["main.py"],
+      "port": 0
+    },
+    {
+      "name": "Install Dependencies",
+      "runtimeExecutable": "pip",
+      "runtimeArgs": ["install", "-r", "requirements.txt"],
+      "port": 0
+    }
+  ]
+}

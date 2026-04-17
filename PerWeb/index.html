@@ -1,0 +1,1214 @@
+<!DOCTYPE html>
+<html lang="vi">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Bùi Huy Hoàng — Sinh viên tại Gwangju University, Hàn Quốc" />
+  <title>Bùi Huy Hoàng</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Inter:ital,opsz,wght@0,14..32,200;0,14..32,300;0,14..32,400;0,14..32,500;1,14..32,300&display=swap"
+    rel="stylesheet" />
+  <style>
+    /* ── Reset ─────────────────────────────────── */
+    *,
+    *::before,
+    *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    /* ── Tokens ─────────────────────────────────── */
+    :root {
+      --bg: #0b0b0b;
+      --surface: #131313;
+      --surface2: #181818;
+      --border: #1d1d1d;
+      --muted: #333;
+      --text: #ededed;
+      --dim: #666;
+      --dim2: #444;
+      --green: #3ecf8e;
+      --r: 8px;
+      --f: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+    }
+
+    body {
+      background: var(--bg);
+      color: var(--text);
+      font-family: var(--f);
+      font-size: 13px;
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+      -moz-osx-font-smoothing: grayscale;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    /* ── Layout ─────────────────────────────────── */
+    .wrap {
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 0 24px;
+    }
+
+    /* ── Nav ────────────────────────────────────── */
+    #nav {
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      z-index: 300;
+      background: rgba(11, 11, 11, .9);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .nav-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      height: 48px;
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 0 24px;
+    }
+
+    .nav-logo {
+      font-size: 13px;
+      font-weight: 500;
+      letter-spacing: -.01em;
+    }
+
+    .nav-links {
+      display: flex;
+      gap: 24px;
+    }
+
+    .nav-links a {
+      font-size: 12px;
+      color: var(--dim);
+      transition: color .15s;
+    }
+
+    .nav-links a:hover {
+      color: var(--text);
+    }
+
+    .burger {
+      display: none;
+      flex-direction: column;
+      gap: 4px;
+      background: none;
+      border: none;
+      cursor: pointer;
+      padding: 4px;
+    }
+
+    .burger span {
+      display: block;
+      width: 18px;
+      height: 1px;
+      background: var(--text);
+      transition: transform .3s, opacity .3s;
+    }
+
+    .burger.open span:nth-child(1) {
+      transform: translateY(5px) rotate(45deg);
+    }
+
+    .burger.open span:nth-child(2) {
+      opacity: 0;
+    }
+
+    .burger.open span:nth-child(3) {
+      transform: translateY(-5px) rotate(-45deg);
+    }
+
+    /* ── Hero ───────────────────────────────────── */
+    .hero {
+      padding: 72px 0 48px;
+    }
+
+    .hero-avatar {
+      width: 52px;
+      height: 52px;
+      border-radius: 50%;
+      background: radial-gradient(135deg at 35% 35%, #2a2a4a 0%, #141418 100%);
+      border: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin-bottom: 20px;
+      font-size: 14px;
+      font-weight: 500;
+      letter-spacing: -.02em;
+      color: rgba(240, 240, 240, .55);
+      overflow: hidden;
+      flex-shrink: 0;
+    }
+
+    .hero-eyebrow {
+      font-size: 9px;
+      letter-spacing: .16em;
+      text-transform: uppercase;
+      color: var(--dim2);
+      margin-bottom: 14px;
+    }
+
+    .hero-name {
+      font-size: clamp(36px, 6vw, 68px);
+      font-weight: 300;
+      letter-spacing: -.04em;
+      line-height: 1.0;
+      margin-bottom: 16px;
+    }
+
+    .hero-bio {
+      max-width: 340px;
+      font-size: 12px;
+      color: var(--dim);
+      line-height: 1.75;
+      margin-bottom: 20px;
+    }
+
+    .hero-btns {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .btn {
+      font-size: 11px;
+      padding: 6px 14px;
+      border: 1px solid var(--border);
+      border-radius: var(--r);
+      color: var(--dim);
+      transition: color .15s, border-color .15s;
+    }
+
+    .btn:hover {
+      color: var(--text);
+      border-color: var(--muted);
+    }
+
+    /* ── Section label ──────────────────────────── */
+    .sec {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      margin-bottom: 14px;
+    }
+
+    .sec span {
+      font-size: 9px;
+      letter-spacing: .14em;
+      text-transform: uppercase;
+      color: var(--dim2);
+      white-space: nowrap;
+      opacity: .7;
+    }
+
+    .sec hr {
+      flex: 1;
+      border: none;
+      border-top: 1px solid var(--border);
+      opacity: .6;
+    }
+
+    /* ── Grid ───────────────────────────────────── */
+    .grid {
+      columns: 3;
+      column-gap: 14px;
+      margin-bottom: 72px;
+    }
+
+    /* ── Card ───────────────────────────────────── */
+    .card {
+      break-inside: avoid;
+      display: block;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--r);
+      overflow: hidden;
+      margin-bottom: 14px;
+      transition: border-color .2s, transform .2s;
+      cursor: default;
+    }
+
+    a.card {
+      cursor: pointer;
+    }
+
+    a.card:hover {
+      border-color: #2e2e2e;
+      transform: translateY(-1px);
+    }
+
+    /* Thumb */
+    .thumb {
+      width: 100%;
+      overflow: hidden;
+      position: relative;
+    }
+
+    .r169 {
+      aspect-ratio: 16/9;
+    }
+
+    .r1610 {
+      aspect-ratio: 16/10;
+    }
+
+    .r43 {
+      aspect-ratio: 4/3;
+    }
+
+    .r11 {
+      aspect-ratio: 1/1;
+    }
+
+    .r45 {
+      aspect-ratio: 4/5;
+    }
+
+    .r32 {
+      aspect-ratio: 3/2;
+    }
+
+    .fill {
+      width: 100%;
+      height: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: transform .4s ease;
+      position: relative;
+      /* needed for ::after overlay */
+    }
+
+    a.card:hover .fill {
+      transform: scale(1.03);
+    }
+
+    /* Solid dark fills */
+    .c-ink {
+      background: #0e0e1e;
+    }
+
+    .c-plum {
+      background: #180d2a;
+    }
+
+    .c-ocean {
+      background: #091a30;
+    }
+
+    .c-forest {
+      background: #0a1e12;
+    }
+
+    .c-rust {
+      background: #1e1006;
+    }
+
+    .c-slate {
+      background: #10141e;
+    }
+
+    .c-wine {
+      background: #1a0814;
+    }
+
+    .c-sand {
+      background: #181410;
+    }
+
+    /* Radial glow fills — vibrant dark-minimal colour accents */
+    .c-blue-glow {
+      background: radial-gradient(ellipse at 38% 45%, #1e4da8 0%, #080d18 65%);
+    }
+
+    .c-purple-glow {
+      background: radial-gradient(ellipse at 60% 38%, #5a20c8 0%, #0c0a1a 65%);
+    }
+
+    .c-green-glow {
+      background: radial-gradient(ellipse at 50% 55%, #126e3a 0%, #060e08 65%);
+    }
+
+    .c-amber-glow {
+      background: radial-gradient(ellipse at 50% 38%, #a05000 0%, #0e0b04 65%);
+    }
+
+    .c-pink-glow {
+      background: radial-gradient(ellipse at 42% 50%, #a01858 0%, #11080e 65%);
+    }
+
+    .c-teal-glow {
+      background: radial-gradient(ellipse at 50% 50%, #0c5858 0%, #060c0c 65%);
+    }
+
+    .c-red-glow {
+      background: radial-gradient(ellipse at 45% 45%, #961c1c 0%, #100808 65%);
+    }
+
+    .c-indigo-glow {
+      background: radial-gradient(ellipse at 55% 42%, #2e2eb8 0%, #09090f 65%);
+    }
+
+    /* Dark vignette overlay on all fills */
+    .fill::after {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: radial-gradient(ellipse at center, transparent 35%, rgba(0, 0, 0, .55) 100%);
+      pointer-events: none;
+    }
+
+    /* Fill label (big text decoration) */
+    .fl {
+      font-weight: 700;
+      letter-spacing: -.06em;
+      user-select: none;
+      color: rgba(255, 255, 255, .28);
+    }
+
+    .fl-sm {
+      font-size: 28px;
+    }
+
+    .fl-md {
+      font-size: 44px;
+    }
+
+    .fl-lg {
+      font-size: 64px;
+    }
+
+    .fl-xl {
+      font-size: 88px;
+    }
+
+    /* Card body */
+    .cb {
+      padding: 13px 14px;
+    }
+
+    .cb .tag {
+      font-size: 9px;
+      letter-spacing: .1em;
+      text-transform: uppercase;
+      color: var(--dim);
+    }
+
+    .cb .t {
+      font-size: 13px;
+      font-weight: 500;
+      letter-spacing: -.01em;
+      line-height: 1.35;
+      margin-top: 4px;
+    }
+
+    .cb .s {
+      font-size: 11px;
+      color: var(--dim);
+      margin-top: 5px;
+    }
+
+    /* Text card */
+    .ct {
+      padding: 18px 16px;
+    }
+
+    .ct .tag {
+      font-size: 9px;
+      letter-spacing: .1em;
+      text-transform: uppercase;
+      color: var(--dim);
+    }
+
+    .ct .t {
+      font-size: 15px;
+      font-weight: 400;
+      letter-spacing: -.02em;
+      line-height: 1.45;
+      margin-top: 6px;
+    }
+
+    .ct .s {
+      font-size: 11px;
+      color: var(--dim);
+      margin-top: 8px;
+    }
+
+    /* Quote card */
+    .cq {
+      padding: 20px 18px;
+    }
+
+    .cq blockquote {
+      font-size: 14px;
+      font-weight: 300;
+      font-style: italic;
+      line-height: 1.65;
+      letter-spacing: -.01em;
+      color: rgba(237, 237, 237, .6);
+    }
+
+    .cq .tag {
+      font-size: 9px;
+      letter-spacing: .1em;
+      text-transform: uppercase;
+      color: var(--dim);
+      margin-bottom: 12px;
+    }
+
+    /* Tool card */
+    .ctool {
+      padding: 20px 18px;
+    }
+
+    .ctool .tag {
+      font-size: 9px;
+      letter-spacing: .1em;
+      text-transform: uppercase;
+      color: var(--dim);
+    }
+
+    .ctool .t {
+      font-size: 16px;
+      font-weight: 400;
+      letter-spacing: -.02em;
+      margin: 8px 0 8px;
+    }
+
+    .ctool .d {
+      font-size: 12px;
+      color: var(--dim);
+      line-height: 1.65;
+    }
+
+    .ctool .arrow {
+      font-size: 10px;
+      color: var(--dim);
+      margin-top: 14px;
+      padding-top: 12px;
+      border-top: 1px solid var(--border);
+    }
+
+    /* ── Contact grid ───────────────────────────── */
+    .contact-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+      margin-bottom: 60px;
+    }
+
+    .contact-grid .full {
+      grid-column: 1/-1;
+    }
+
+    .cta-card {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 16px;
+      padding: 28px 30px;
+    }
+
+    .cta-card h3 {
+      font-size: 20px;
+      font-weight: 300;
+      letter-spacing: -.02em;
+    }
+
+    .cta-card p {
+      font-size: 12px;
+      color: var(--dim);
+      margin-top: 4px;
+    }
+
+    .btn-solid {
+      font-size: 12px;
+      padding: 9px 20px;
+      border: 1px solid var(--muted);
+      border-radius: var(--r);
+      color: var(--text);
+      transition: border-color .15s;
+      white-space: nowrap;
+    }
+
+    .btn-solid:hover {
+      border-color: #555;
+    }
+
+    .kv {
+      display: flex;
+      flex-direction: column;
+    }
+
+    .kv-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 9px 0;
+      border-bottom: 1px solid var(--border);
+      font-size: 12px;
+    }
+
+    .kv-row:last-child {
+      border-bottom: none;
+    }
+
+    .kv-row .k {
+      color: var(--dim);
+    }
+
+    .kv-row .v {
+      color: var(--text);
+    }
+
+    .online {
+      color: var(--green) !important;
+      display: flex;
+      align-items: center;
+      gap: 5px;
+    }
+
+    .online::before {
+      content: '';
+      width: 5px;
+      height: 5px;
+      border-radius: 50%;
+      background: var(--green);
+      display: inline-block;
+    }
+
+    .soc {
+      display: flex;
+      flex-direction: column;
+    }
+
+    .soc-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 10px 0;
+      border-bottom: 1px solid var(--border);
+      font-size: 12px;
+      color: var(--dim);
+      transition: color .15s;
+    }
+
+    .soc-row:last-child {
+      border-bottom: none;
+    }
+
+    .soc-row:hover {
+      color: var(--text);
+    }
+
+    /* ── Footer ─────────────────────────────────── */
+    footer {
+      border-top: 1px solid var(--border);
+      padding: 24px 0;
+    }
+
+    .foot {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+
+    .foot-copy {
+      font-size: 11px;
+      color: var(--dim);
+    }
+
+    .foot-links {
+      display: flex;
+      gap: 18px;
+    }
+
+    .foot-links a {
+      font-size: 11px;
+      color: var(--dim);
+      transition: color .15s;
+    }
+
+    .foot-links a:hover {
+      color: var(--text);
+    }
+
+    /* ── Scroll animation ───────────────────────── */
+    /* Default: VISIBLE — JS adds .js-anim to html to opt-in to animation */
+    .js-anim .reveal {
+      opacity: 0;
+      transform: translateY(18px);
+      transition: opacity .5s ease, transform .5s ease;
+    }
+
+    .js-anim .reveal.on {
+      opacity: 1;
+      transform: none;
+    }
+
+    /* ── Responsive ─────────────────────────────── */
+    @media (max-width: 920px) {
+      .grid {
+        columns: 2;
+      }
+    }
+
+    @media (max-width: 600px) {
+      .grid {
+        columns: 2;
+        column-gap: 10px;
+      }
+
+      .grid .card {
+        margin-bottom: 10px;
+      }
+
+      .contact-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .nav-links {
+        display: none;
+        position: fixed;
+        top: 48px;
+        left: 0;
+        right: 0;
+        background: rgba(11, 11, 11, .98);
+        border-bottom: 1px solid var(--border);
+        flex-direction: column;
+        padding: 18px 24px;
+        gap: 16px;
+      }
+
+      .nav-links.open {
+        display: flex;
+      }
+
+      .burger {
+        display: flex;
+      }
+
+      .hero-name {
+        font-size: 38px;
+      }
+
+    }
+
+    @media (max-width: 400px) {
+      .grid {
+        columns: 1;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .js .reveal {
+        opacity: 1 !important;
+        transform: none !important;
+        transition: none !important;
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+  <!-- ══ NAV ═══════════════════════════════════════ -->
+  <nav id="nav">
+    <div class="nav-inner">
+      <a href="#" class="nav-logo">Bùi Huy Hoàng</a>
+      <button class="burger" id="burger" aria-label="Menu">
+        <span></span><span></span><span></span>
+      </button>
+      <div class="nav-links" id="nl">
+        <a href="#about">About</a>
+        <a href="#work">Work</a>
+        <a href="#blog">Blog</a>
+        <a href="#gallery">Gallery</a>
+        <a href="#tools">Tools</a>
+        <a href="#contact">Contact</a>
+      </div>
+    </div>
+  </nav>
+
+  <!-- ══ HERO ══════════════════════════════════════ -->
+  <section id="about">
+    <div class="wrap">
+      <div class="hero reveal">
+        <div class="hero-avatar">BHH</div>
+        <p class="hero-eyebrow">Student · 광주대학교 · South Korea</p>
+        <h1 class="hero-name">Bùi Huy<br>Hoàng</h1>
+        <p class="hero-bio">Sinh viên tại Đại học Gwangju, Hàn Quốc. Yêu thích thiết kế, lập trình và ghi chép hành
+          trình học tập mỗi ngày.</p>
+        <div class="hero-btns">
+          <a href="#work" class="btn">Work</a>
+          <a href="#blog" class="btn">Blog</a>
+          <a href="#contact" class="btn">Contact</a>
+          <a href="#" class="btn">GitHub ↗</a>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- ══ WORK ══════════════════════════════════════ -->
+  <section id="work">
+    <div class="wrap">
+      <div class="sec reveal"><span>Work &amp; Projects</span>
+        <hr />
+      </div>
+      <div class="grid">
+
+        <a class="card reveal" href="#">
+          <div class="thumb r1610">
+            <div class="fill c-blue-glow"><span class="fl fl-xl">DEV</span></div>
+          </div>
+          <div class="cb">
+            <p class="tag">Web Development</p>
+            <h3 class="t">Personal Portfolio Website</h3>
+            <p class="s">Next.js · TypeScript · Tailwind</p>
+          </div>
+        </a>
+
+        <a class="card reveal" href="#tools">
+          <div class="thumb r11">
+            <div class="fill c-plum" style="flex-direction:column;gap:4px;">
+              <span style="font-size:36px;font-weight:200;color:rgba(255,255,255,.55);letter-spacing:-.04em;">₫</span>
+              <span style="font-size:10px;letter-spacing:.1em;text-transform:uppercase;color:rgba(255,255,255,.2);">TAX
+                CALC</span>
+            </div>
+          </div>
+          <div class="cb">
+            <p class="tag">Tool</p>
+            <h3 class="t">Salary Calculator</h3>
+            <p class="s">Lương thực nhận sau thuế TNCN</p>
+          </div>
+        </a>
+
+        <div class="card reveal">
+          <div class="ct">
+            <p class="tag">Study</p>
+            <h3 class="t">Hành trình du học Hàn Quốc</h3>
+            <p class="s">Ghi chép trải nghiệm và bài học trong quá trình học tập tại Gwangju.</p>
+          </div>
+        </div>
+
+        <a class="card reveal" href="#">
+          <div class="thumb r45">
+            <div class="fill c-purple-glow">
+              <span class="fl fl-lg">UI</span>
+            </div>
+          </div>
+          <div class="cb">
+            <p class="tag">Design</p>
+            <h3 class="t">UI / UX Explorations</h3>
+            <p class="s">Figma · Interface Design</p>
+          </div>
+        </a>
+
+        <a class="card reveal" href="#">
+          <div class="thumb r169">
+            <div class="fill c-teal-glow">
+              <span class="fl fl-md">&lt;/&gt;</span>
+            </div>
+          </div>
+          <div class="cb">
+            <p class="tag">Coding</p>
+            <h3 class="t">Open Source Contributions</h3>
+            <p class="s">Python · JavaScript · GitHub</p>
+          </div>
+        </a>
+
+        <div class="card reveal">
+          <div class="cq">
+            <p class="tag">Motto</p>
+            <blockquote>"Học không bao giờ là đủ — mỗi ngày là một trang mới."</blockquote>
+          </div>
+        </div>
+
+        <a class="card reveal" href="#">
+          <div class="thumb r43">
+            <div class="fill c-forest">
+              <span class="fl fl-lg">PY</span>
+            </div>
+          </div>
+          <div class="cb">
+            <p class="tag">Project</p>
+            <h3 class="t">Automation Scripts</h3>
+            <p class="s">Python · Shell · Productivity</p>
+          </div>
+        </a>
+
+        <div class="card reveal">
+          <div class="ct">
+            <p class="tag">About</p>
+            <h3 class="t">20 / 08 / 2003</h3>
+            <p class="s">Sinh tại Việt Nam, đang học tại Gwangju, Hàn Quốc.</p>
+          </div>
+        </div>
+
+        <a class="card reveal" href="#">
+          <div class="thumb r11">
+            <div class="fill c-amber-glow">
+              <span class="fl fl-lg">KR</span>
+            </div>
+          </div>
+          <div class="cb">
+            <p class="tag">Language</p>
+            <h3 class="t">Korean Study Notes</h3>
+            <p class="s">TOPIK · Daily vocab</p>
+          </div>
+        </a>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- ══ BLOG ══════════════════════════════════════ -->
+  <section id="blog">
+    <div class="wrap">
+      <div class="sec reveal"><span>Blog &amp; Diary</span>
+        <hr />
+      </div>
+      <div class="grid">
+
+        <div class="card reveal">
+          <div class="ct">
+            <p class="tag">Nhật kí · 12 Apr 2025</p>
+            <h3 class="t">Tuần đầu tiên ở Gwangju — những điều bất ngờ nhất</h3>
+            <p class="s">5 phút đọc</p>
+          </div>
+        </div>
+
+        <a class="card reveal" href="#">
+          <div class="thumb r1610">
+            <div class="fill c-ink" style="flex-direction:column;gap:6px;">
+              <span
+                style="font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:rgba(255,255,255,.18);">April
+                2025</span>
+              <span style="font-size:32px;font-weight:200;color:rgba(255,255,255,.45);letter-spacing:-.04em;">Kế
+                hoạch</span>
+            </div>
+          </div>
+          <div class="cb">
+            <p class="tag">Công việc · 08 Apr 2025</p>
+            <h3 class="t">Kế hoạch tháng 4 — mục tiêu và tiến độ</h3>
+            <p class="s">7 phút đọc</p>
+          </div>
+        </a>
+
+        <div class="card reveal">
+          <div class="ct">
+            <p class="tag">Life · 01 Apr 2025</p>
+            <h3 class="t">Ẩm thực Hàn Quốc — top 5 món tôi thích nhất</h3>
+            <p class="s">3 phút đọc</p>
+          </div>
+        </div>
+
+        <a class="card reveal" href="#">
+          <div class="thumb r11">
+            <div class="fill c-slate">
+              <span class="fl fl-md">CLI</span>
+            </div>
+          </div>
+          <div class="cb">
+            <p class="tag">Tech · 25 Mar 2025</p>
+            <h3 class="t">Thiết lập môi trường dev trên MacBook</h3>
+            <p class="s">10 phút đọc</p>
+          </div>
+        </a>
+
+        <div class="card reveal">
+          <div class="ct">
+            <p class="tag">Tài chính · 20 Mar 2025</p>
+            <h3 class="t">Quản lý chi tiêu khi du học — kinh nghiệm thực tế</h3>
+            <p class="s">6 phút đọc</p>
+          </div>
+        </div>
+
+        <a class="card reveal" href="#">
+          <div class="thumb r43">
+            <div class="fill c-wine">
+              <span class="fl fl-lg">한</span>
+            </div>
+          </div>
+          <div class="cb">
+            <p class="tag">Language · 15 Mar 2025</p>
+            <h3 class="t">Học tiếng Hàn từ con số 0</h3>
+            <p class="s">8 phút đọc</p>
+          </div>
+        </a>
+
+        <div class="card reveal">
+          <div class="ct">
+            <p class="tag">Reflection · 10 Mar 2025</p>
+            <h3 class="t">Những thứ tôi bỏ lại khi rời Việt Nam</h3>
+            <p class="s">4 phút đọc</p>
+          </div>
+        </div>
+
+        <a class="card reveal" href="#">
+          <div class="thumb r169">
+            <div class="fill c-green-glow">
+              <span class="fl fl-lg">★</span>
+            </div>
+          </div>
+          <div class="cb">
+            <p class="tag">Tips · 03 Mar 2025</p>
+            <h3 class="t">5 thói quen giúp tôi học tốt hơn</h3>
+            <p class="s">5 phút đọc</p>
+          </div>
+        </a>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- ══ GALLERY ════════════════════════════════════ -->
+  <section id="gallery">
+    <div class="wrap">
+      <div class="sec reveal"><span>Gallery</span>
+        <hr />
+      </div>
+      <div class="grid">
+        <div class="card reveal">
+          <div class="thumb r43">
+            <div class="fill c-blue-glow"><span class="fl fl-md">광주</span></div>
+          </div>
+          <div class="cb">
+            <p class="tag">Gwangju · 2025</p>
+          </div>
+        </div>
+        <div class="card reveal">
+          <div class="thumb r45">
+            <div class="fill c-pink-glow"><span class="fl fl-lg">봄</span></div>
+          </div>
+          <div class="cb">
+            <p class="tag">Spring · Korea</p>
+          </div>
+        </div>
+        <div class="card reveal">
+          <div class="thumb r11">
+            <div class="fill c-green-glow"><span class="fl fl-md">自然</span></div>
+          </div>
+          <div class="cb">
+            <p class="tag">Nature</p>
+          </div>
+        </div>
+        <div class="card reveal">
+          <div class="thumb r1610">
+            <div class="fill c-indigo-glow"><span class="fl fl-lg">夜</span></div>
+          </div>
+          <div class="cb">
+            <p class="tag">Night</p>
+          </div>
+        </div>
+        <div class="card reveal">
+          <div class="thumb r43">
+            <div class="fill c-amber-glow"><span class="fl fl-md">食</span></div>
+          </div>
+          <div class="cb">
+            <p class="tag">Food</p>
+          </div>
+        </div>
+        <div class="card reveal">
+          <div class="thumb r32">
+            <div class="fill c-teal-glow"><span class="fl fl-lg">海</span></div>
+          </div>
+          <div class="cb">
+            <p class="tag">Sea</p>
+          </div>
+        </div>
+        <div class="card reveal">
+          <div class="thumb r45">
+            <div class="fill c-purple-glow"><span class="fl fl-lg">GU</span></div>
+          </div>
+          <div class="cb">
+            <p class="tag">University</p>
+          </div>
+        </div>
+        <div class="card reveal">
+          <div class="thumb r169">
+            <div class="fill c-red-glow"><span class="fl fl-lg">旅</span></div>
+          </div>
+          <div class="cb">
+            <p class="tag">Travel</p>
+          </div>
+        </div>
+        <div class="card reveal">
+          <div class="thumb r11">
+            <div class="fill c-amber-glow"><span class="fl fl-md">日常</span></div>
+          </div>
+          <div class="cb">
+            <p class="tag">Daily</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ══ TOOLS ══════════════════════════════════════ -->
+  <section id="tools">
+    <div class="wrap">
+      <div class="sec reveal"><span>Tools</span>
+        <hr />
+      </div>
+      <div class="grid">
+
+        <a class="card reveal" href="salary.html">
+          <div class="ctool">
+            <p class="tag">Finance</p>
+            <h3 class="t">Tính Lương Thực Nhận</h3>
+            <p class="d">Nhập lương gross → tính tự động BHXH, BHYT, BHTN và thuế TNCN theo biểu lũy tiến. Kết quả chi
+              tiết từng khoản.</p>
+            <p class="arrow">Mở công cụ →</p>
+          </div>
+        </a>
+
+        <a class="card reveal" href="diary.html">
+          <div class="ctool">
+            <p class="tag">Diary</p>
+            <h3 class="t">Work Log</h3>
+            <p class="d">Nhật kí công việc hàng ngày. Ghi lại những việc đã làm, những gì đã học, và kế hoạch ngày tiếp
+              theo.</p>
+            <p class="arrow">Mở log →</p>
+          </div>
+        </a>
+
+        <div class="card reveal">
+          <div class="ctool">
+            <p class="tag">Coming Soon</p>
+            <h3 class="t">Budget Tracker</h3>
+            <p class="d">Theo dõi chi tiêu hàng tháng, phân loại khoản chi và xem biểu đồ tiết kiệm.</p>
+            <p class="arrow" style="color:var(--dim2);">Sắp ra mắt</p>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- ══ CONTACT ════════════════════════════════════ -->
+  <section id="contact">
+    <div class="wrap">
+      <div class="sec reveal"><span>Contact</span>
+        <hr />
+      </div>
+      <div class="contact-grid">
+
+        <div class="card full reveal">
+          <div class="cta-card">
+            <div>
+              <h3>Hãy liên hệ với tôi</h3>
+              <p>Luôn sẵn sàng trò chuyện về công nghệ, thiết kế và cuộc sống.</p>
+            </div>
+            <a href="mailto:hoang@example.com" class="btn-solid">Gửi email →</a>
+          </div>
+        </div>
+
+        <div class="card reveal">
+          <div class="cb" style="padding:18px 16px;">
+            <p class="tag" style="margin-bottom:12px;">Social</p>
+            <div class="soc">
+              <a href="#" class="soc-row">GitHub <span>↗</span></a>
+              <a href="#" class="soc-row">Facebook <span>↗</span></a>
+              <a href="#" class="soc-row">Instagram <span>↗</span></a>
+              <a href="#" class="soc-row">LinkedIn <span>↗</span></a>
+            </div>
+          </div>
+        </div>
+
+        <div class="card reveal">
+          <div class="cb" style="padding:18px 16px;">
+            <p class="tag" style="margin-bottom:12px;">Info</p>
+            <div class="kv">
+              <div class="kv-row"><span class="k">Full name</span><span class="v">Bùi Huy Hoàng</span></div>
+              <div class="kv-row"><span class="k">Born</span><span class="v">20 / 08 / 2003</span></div>
+              <div class="kv-row"><span class="k">University</span><span class="v">광주대학교</span></div>
+              <div class="kv-row"><span class="k">Location</span><span class="v">Gwangju, Korea</span></div>
+              <div class="kv-row"><span class="k">Status</span><span class="v online">Available</span></div>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- ══ FOOTER ═════════════════════════════════════ -->
+  <footer>
+    <div class="wrap">
+      <div class="foot">
+        <span class="foot-copy">© 2025 Bùi Huy Hoàng</span>
+        <nav class="foot-links">
+          <a href="#about">About</a>
+          <a href="#blog">Blog</a>
+          <a href="#tools">Tools</a>
+          <a href="#contact">Contact</a>
+        </nav>
+      </div>
+    </div>
+  </footer>
+
+  <!-- ══ JS ════════════════════════════════════════ -->
+  <script>
+    /* 1 — Add .js-anim to <html> so CSS can safely hide elements for animation */
+    document.documentElement.classList.add('js-anim');
+
+    /* 2 — Mobile nav */
+    const burger = document.getElementById('burger');
+    const nl = document.getElementById('nl');
+    burger.addEventListener('click', () => {
+      burger.classList.toggle('open');
+      nl.classList.toggle('open');
+    });
+    nl.querySelectorAll('a').forEach(a => a.addEventListener('click', () => {
+      burger.classList.remove('open');
+      nl.classList.remove('open');
+    }));
+
+    /* 3 — Scroll reveal */
+    if (!window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+      /* Stagger cards within each grid section */
+      document.querySelectorAll('.grid').forEach(g => {
+        g.querySelectorAll('.card.reveal').forEach((c, i) => {
+          c.style.transitionDelay = (i % 3) * 65 + 'ms';
+        });
+      });
+
+      const io = new IntersectionObserver(entries => {
+        entries.forEach(e => {
+          if (e.isIntersecting) { e.target.classList.add('on'); io.unobserve(e.target); }
+        });
+      }, { threshold: 0.06, rootMargin: '-24px 0px' });
+
+      document.querySelectorAll('.reveal').forEach(el => io.observe(el));
+    } else {
+      /* Reduced motion — skip hiding entirely, remove js-anim class */
+      document.documentElement.classList.remove('js-anim');
+    }
+  </script>
+</body>
+
+</html>

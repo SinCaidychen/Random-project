@@ -1,0 +1,11 @@
+# ── Nhận dạng giọng nói (STT) ─────────────────────────────────────────────────
+faster-whisper>=1.0.0      # Whisper tối ưu hoá cho CPU, dùng CTranslate2
+
+# ── Thu âm từ microphone ──────────────────────────────────────────────────────
+sounddevice>=0.4.6         # wrapper PortAudio đa nền tảng
+
+# ── Xử lý tín hiệu số ────────────────────────────────────────────────────────
+numpy>=1.24.0
+
+# ── Dịch thuật (Google Translate miễn phí, không cần API key) ─────────────────
+deep-translator>=1.11.4
